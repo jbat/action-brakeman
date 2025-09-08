@@ -54,7 +54,13 @@ echo '::group:: Running brakeman with reviewdog 🐶 ...'
 BRAKEMAN_REPORT_FILE="$TEMP_PATH"/brakeman_report
 
 # shellcheck disable=SC2086
-${BUNDLE_EXEC}brakeman --quiet --format tabs --no-exit-on-warn --no-exit-on-error ${INPUT_BRAKEMAN_FLAGS} --output "$BRAKEMAN_REPORT_FILE"
+# ${BUNDLE_EXEC}brakeman --quiet --format tabs --no-exit-on-warn --no-exit-on-error ${INPUT_BRAKEMAN_FLAGS} --output "$BRAKEMAN_REPORT_FILE"
+
+echo 'brakeman command is:'
+echo "${BUNDLE_EXEC}brakeman --ignore-config config/brakeman.ignore --format tabs --no-exit-on-warn --no-exit-on-error --output $BRAKEMAN_REPORT_FILE"
+
+${BUNDLE_EXEC}brakeman --ignore-config config/brakeman.ignore --format tabs --no-exit-on-warn --no-exit-on-error --output "$BRAKEMAN_REPORT_FILE"
+
 reviewdog < "$BRAKEMAN_REPORT_FILE" \
   -f=brakeman \
   -name="${INPUT_TOOL_NAME}" \
